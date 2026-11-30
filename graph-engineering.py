@@ -14,6 +14,17 @@ model_name = os.environ.get("model_name", "Qwen3.8-27B")
 model = init_chat_model(model_name, model_provider="openai", base_url="http://localhost:18083/v1", api_key="non-existent")
 
 
+def text_of(response) -> str:
+    """Return plain text from a chat response, dropping <think> blocks."""
+    content = response.content
+    if isinstance(content, list):
+        content = "".join(
+            part if isinstance(part, str) else part.get("text", "")
+            for part in content
+        )
+    return re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+
+
 class ResearchState(TypedDict, total=False):
     topic: str
     plan: str

@@ -1,6 +1,7 @@
 import os
 import re
 import sys
+from pathlib import Path
 from typing import Literal, TypedDict
 
 from pydantic import BaseModel, Field
@@ -275,6 +276,10 @@ def main() -> None:
         )
 
     print(result["draft"])
+
+    output_path = Path(__file__).with_name("article.md")
+    output_path.write_text(result["draft"] + "\n", encoding="utf-8")
+    print(f"\nSaved article to {output_path}")
 
 
 if __name__ == "__main__":
